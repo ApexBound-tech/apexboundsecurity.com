@@ -443,6 +443,11 @@ body.paper .about-photo img{background:#f4f7fa}
   .cursor{animation:none}
   .drawer,.backdrop{transition:none}
 }
+/* Nav one line */
+header.site .wrap{max-width:1440px}
+nav.main{flex-wrap:nowrap;gap:4px}
+nav.main button{white-space:nowrap;padding:8px 9px;font-size:12.5px;letter-spacing:.02em}
+@media(max-width:900px){nav.main{flex-wrap:wrap}}
 </style>
 </head>
 <body class="clean">
@@ -502,8 +507,8 @@ body.paper .about-photo img{background:#f4f7fa}
 
 <main class="wrap">
   <div class="print-only print-head">
-    <div class="ph-1">Variant D, Dark Shield Editorial</div>
-    <div class="ph-2">ApexBound Security draft, 23 Dec 2026, not live</div>
+    <div class="ph-1">ApexBound Security</div>
+    <div class="ph-2">Manual web and API penetration testing</div>
   </div>
 
   <!-- HOME -->
@@ -747,7 +752,7 @@ body.paper .about-photo img{background:#f4f7fa}
     <h1>CVE and Acknowledgements</h1>
     <p class="lede">Published advisories and maintainer credit, kept separate from the Reports page. Three FreeTDS advisories were published on 23 Dec 2026, credited to ApexBound-tech, with a CVE ID requested for each one and none assigned yet. One libcyaml fix was merged by the maintainer with credit for reporting, and no CVE was assigned. No CVE numbers are shown here, because none exists to show.</p>
 
-    <div class="cve-status"><strong>Staged in draft.</strong> This page goes live only when Gregory calls publish, and the FreeTDS entries additionally wait for real CVE IDs to exist. Until then, each FreeTDS entry keeps its public GHSA advisory link and a pending CVE slot. The day an ID lands, the real CVE ID replaces the pending text in that slot. The libcyaml entry is an acknowledgement, not a CVE, and stays labelled that way. Nothing is invented in the meantime.</div>
+    <div class="cve-status"><strong>CVE status.</strong> Each FreeTDS entry links to its public GHSA advisory, with a CVE ID requested and none assigned yet. When an ID is issued, it will replace the pending text in that slot. The libcyaml entry is an acknowledgement, not a CVE, and stays labelled that way. Nothing is invented in the meantime.</div>
 
     <div class="cve-sec-head"><span class="sec-num">01</span><h2>Published advisories, CVE requested</h2><span class="sec-note">3 FreeTDS advisories, published 23 Dec 2026, credited to ApexBound-tech. CVE requested, no CVE ID assigned yet.</span></div>
     <div class="cve-list">
