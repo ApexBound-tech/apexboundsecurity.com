@@ -62,8 +62,10 @@
         <p class="muted" style="margin-top:20px">Ask for the sample report in the same email and I will send the redacted PDF.</p>
       </div>
 
-      <!-- To make this form deliver straight to your inbox, put your form service address between the quotes in data-endpoint. While it is empty, visitors get their message ready to copy or email. -->
-        <form class="lead" id="lead-form" data-endpoint="" novalidate>
+      <!-- Form delivery via Web3Forms to Gregory@apexboundsecurity.com. -->
+        <form class="lead" id="lead-form" data-endpoint="https://api.web3forms.com/submit" novalidate>
+        <input type="hidden" name="access_key" value="4a2f21dc-03dc-4459-8e26-1550cda0e4d0">
+        <input type="hidden" name="subject" value="ApexBound Security scoping request">
         <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
         <div class="field"><label for="f-email">Work email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
