@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Published Advisories | ApexBound Security</title>
-<meta name="description" content="Published FreeTDS security advisories credited to ApexBound, with links to each public record.">
+<meta name="description" content="Published security advisories in FreeTDS, libgphoto2, and squashfuse credited to ApexBound, with links to each public record.">
 <link rel="canonical" href="https://apexboundsecurity.com/advisories">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Published Advisories | ApexBound Security">
-<meta property="og:description" content="Published FreeTDS security advisories credited to ApexBound, with links to each public record.">
+<meta property="og:description" content="Published security advisories in FreeTDS, libgphoto2, and squashfuse credited to ApexBound, with links to each public record.">
 <meta property="og:url" content="https://apexboundsecurity.com/advisories">
-<link rel="icon" href="assets/favicon.png">
+<meta property="og:site_name" content="ApexBound Security">
+<meta property="og:image" content="https://apexboundsecurity.com/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ApexBound Security shield logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,9 +48,9 @@
     <h1>Published Advisories</h1>
     <p class="lede">Security flaws I found and reported privately, now public with credit. Every entry links to the project's own record, so you can check it yourself.</p>
 
-    <div class="cve-status"><strong>CVE status.</strong> A CVE ID has been requested for each FreeTDS advisory. None has been assigned yet.</div>
+    <div class="cve-status"><strong>CVE status.</strong> A CVE ID has been requested for each FreeTDS advisory. None has been assigned yet. The libgphoto2 and squashfuse advisories have no CVE ID.</div>
 
-    <div class="cve-sec-head"><span class="sec-num">01</span><h2>FreeTDS</h2><span class="sec-note">3 advisories, published 23 Dec 2026, credited to ApexBound-tech.</span></div>
+    <div class="cve-sec-head"><span class="sec-num">01</span><h2>FreeTDS</h2><span class="sec-note">9 advisories, published 23 and 26 Dec 2026, credited to ApexBound-tech.</span></div>
     <div class="cve-list">
       <article class="cve-card">
         <div class="cve-top"><span class="idx">01</span><span class="pill pill-high">High</span><span class="tag">Published advisory</span><span class="tag">Fuzzing</span><span class="tag">Memory safety</span></div>
@@ -98,9 +106,179 @@
         </div>
         <div class="cve-slot" data-cve-slot="GHSA-gvg8-w3pf-5gwp"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
       </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">04</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>FreeTDS</h2>
+        <p class="find">Stack overflow in a TDS 5.0 bulk copy</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/FreeTDS/freetds/security/advisories/GHSA-rm75-mh42-v7pr" target="_blank" rel="noopener">GHSA-rm75-mh42-v7pr</a></dd></div>
+          <div><dt>Published</dt><dd>26 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>During a bulk copy, FreeTDS recorded each variable-length column in a fixed array of 256 entries on the stack. A server could describe more columns than that.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>The server decides how many columns the table has, so a malicious one could make the client write past the array when it sends a row.</p></div>
+          <div><h3>Fix direction</h3><p>Size the array from the real number of columns, or refuse a table with too many.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-rm75-mh42-v7pr"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">05</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>FreeTDS</h2>
+        <p class="find">Size of integer and GUID values from the server is not checked</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/FreeTDS/freetds/security/advisories/GHSA-8qxg-cjjj-x2r2" target="_blank" rel="noopener">GHSA-8qxg-cjjj-x2r2</a></dd></div>
+          <div><dt>Published</dt><dd>26 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>For integer and GUID values, FreeTDS accepted any size the server sent, although only a few are valid. Later code assumed the normal size.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>A malicious server could get a few bytes of client memory sent back to it, or stop a program that uses the ODBC driver.</p></div>
+          <div><h3>Fix direction</h3><p>Check the size against the data type as soon as it is read.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-8qxg-cjjj-x2r2"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">06</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>FreeTDS</h2>
+        <p class="find">Use after free when output parameters arrive in two groups</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/FreeTDS/freetds/security/advisories/GHSA-6qc3-w694-frp6" target="_blank" rel="noopener">GHSA-6qc3-w694-frp6</a></dd></div>
+          <div><dt>Published</dt><dd>26 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>While running a prepared query, FreeTDS freed a list of output parameters but kept using it if more arrived later.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>An ordinary program running one prepared query against a malicious server could crash.</p></div>
+          <div><h3>Fix direction</h3><p>Clear the pointer when the list is freed.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-6qc3-w694-frp6"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">07</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>FreeTDS</h2>
+        <p class="find">Stack overflow in tdspool from a long database name</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/FreeTDS/freetds/security/advisories/GHSA-g2jr-qq65-fxxv" target="_blank" rel="noopener">GHSA-g2jr-qq65-fxxv</a></dd></div>
+          <div><dt>Published</dt><dd>26 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>The connection pool program, tdspool, copied the database name from the server into a 256-byte message without limiting its length.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>The whole pool process ends, so every client it was serving is disconnected.</p></div>
+          <div><h3>Fix direction</h3><p>Limit the copy to the size of the message.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-g2jr-qq65-fxxv"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">08</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Denial of service</span></div>
+        <h2>FreeTDS</h2>
+        <p class="find">Endless loop when a bulk copy starts</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/FreeTDS/freetds/security/advisories/GHSA-j7pc-p2g2-3xgm" target="_blank" rel="noopener">GHSA-j7pc-p2g2-3xgm</a></dd></div>
+          <div><dt>Published</dt><dd>26 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>When a bulk copy starts, FreeTDS asks the server to describe the table. If the server answered with a data row instead, the client never moved past it.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>The program uses a full CPU core and never returns from the call.</p></div>
+          <div><h3>Fix direction</h3><p>Treat an unexpected row as an error, or read past it.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-j7pc-p2g2-3xgm"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">09</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Denial of service</span></div>
+        <h2>FreeTDS</h2>
+        <p class="find">Client keeps looping after the server disconnects during login</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/FreeTDS/freetds/security/advisories/GHSA-4vw3-cvgq-j885" target="_blank" rel="noopener">GHSA-4vw3-cvgq-j885</a></dd></div>
+          <div><dt>Published</dt><dd>26 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>Two loops that read the login reply did not stop when the connection was already closed.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>A server that hangs up at the right moment leaves the client using a full CPU core, and a login timeout does not help.</p></div>
+          <div><h3>Fix direction</h3><p>Check for a closed connection inside both loops.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-4vw3-cvgq-j885"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
+      </article>
     </div>
 
-    <div class="cve-sec-head"><span class="sec-num">02</span><h2>Credited fixes</h2><span class="sec-note">Fixed by the maintainer with credit for the report. No CVE assigned.</span></div>
+    <div class="cve-sec-head"><span class="sec-num">02</span><h2>libgphoto2</h2><span class="sec-note">2 advisories, published 27 Dec 2026, credited to ApexBound-tech.</span></div>
+    <div class="cve-list">
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">01</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>libgphoto2</h2>
+        <p class="find">Heap overflow in the docupen scanner driver</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/gphoto/libgphoto2/security/advisories/GHSA-c94g-7rgp-77qv" target="_blank" rel="noopener">GHSA-c94g-7rgp-77qv</a></dd></div>
+          <div><dt>Published</dt><dd>27 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>After reading calibration data, the driver filled empty table entries in groups of three but only checked that the first one fit. The last copy could write past the end of the buffer.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>The connected device decides which entries are empty and what gets copied.</p></div>
+          <div><h3>Fix direction</h3><p>Check that the whole group fits before copying.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-c94g-7rgp-77qv"><span class="slot-label">CVE ID</span><span class="slot-value">No CVE ID assigned</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">02</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>libgphoto2</h2>
+        <p class="find">Stack overflow in the sonix camera driver</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/gphoto/libgphoto2/security/advisories/GHSA-gx7q-p39j-h6r2" target="_blank" rel="noopener">GHSA-gx7q-p39j-h6r2</a></dd></div>
+          <div><dt>Published</dt><dd>27 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>When downloading a photo, the driver stored the position of every frame in an array of 1024 entries on the stack, with no limit on the number of frames.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>A photo with more frame markers than that makes the driver write past the array.</p></div>
+          <div><h3>Fix direction</h3><p>Stop at the size of the array.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-gx7q-p39j-h6r2"><span class="slot-label">CVE ID</span><span class="slot-value">No CVE ID assigned</span></div>
+      </article>
+    </div>
+
+    <div class="cve-sec-head"><span class="sec-num">03</span><h2>squashfuse</h2><span class="sec-note">1 advisory, published 27 Dec 2026, credited to ApexBound-tech.</span></div>
+    <div class="cve-list">
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">01</span><span class="pill pill-low">Low</span><span class="tag">Published advisory</span><span class="tag">Information exposure</span></div>
+        <h2>squashfuse</h2>
+        <p class="find">Uninitialized memory returned as file contents</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/vasi/squashfuse/security/advisories/GHSA-r5m2-5h56-gfj3" target="_blank" rel="noopener">GHSA-r5m2-5h56-gfj3</a></dd></div>
+          <div><dt>Published</dt><dd>27 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>The LZMA decompressor reported the size written in the block header, not the number of bytes it had unpacked.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested eight releases and the development branch with the same test image, then reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>If the compressed data ends early, old memory from the program is returned as if it were part of the file.</p></div>
+          <div><h3>Fix direction</h3><p>Compare the unpacked size with the expected size and return an error when they differ.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-r5m2-5h56-gfj3"><span class="slot-label">CVE ID</span><span class="slot-value">No CVE ID assigned</span></div>
+      </article>
+    </div>
+
+    <div class="cve-sec-head"><span class="sec-num">04</span><h2>Credited fixes</h2><span class="sec-note">Fixed by the maintainers with credit for the report. No CVE assigned.</span></div>
     <div class="cve-list">
       <article class="cve-card">
         <div class="cve-top"><span class="idx">01</span><span class="pill pill-low">Low</span><span class="tag">Maintainer acknowledgement</span><span class="tag">Fuzzing</span><span class="tag">Parser hardening</span></div>
@@ -120,6 +298,23 @@
         </div>
         <div class="cve-slot"><span class="slot-label">Acknowledgement</span><span class="slot-value">Maintainer merged fix crediting Gregory of ApexBound-tech for reporting. No CVE.</span></div>
         <a class="advisory-link" href="https://github.com/tlsa/libcyaml/pull/254" target="_blank" rel="noopener">Read PR #254 on GitHub →</a>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">02</span><span class="tag">Maintainer acknowledgement</span><span class="tag">Denial of service</span></div>
+        <h2>libcbor</h2>
+        <p class="find">Deeply nested data overflows small stacks</p>
+        <dl class="cve-meta">
+          <div><dt>Fix</dt><dd><a href="https://github.com/PJK/libcbor/pull/507" target="_blank" rel="noopener">PR #507</a></dd></div>
+          <div><dt>Merged</dt><dd>26 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech, for reporting</dd></div>
+          <div><dt>CVE</dt><dd>None assigned</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>Functions that copy, compare, print, and save nested data called themselves once per level, so deeply nested data could use up a small stack.</p></div>
+          <div><h3>Fix and credit</h3><p>The maintainer rewrote them to work without recursion in PR #507. The project changelog credits ApexBound-tech for the report in issue #506.</p></div>
+        </div>
+        <div class="cve-slot"><span class="slot-label">Acknowledgement</span><span class="slot-value">Credited in the libcbor changelog. No CVE.</span></div>
+        <a class="advisory-link" href="https://github.com/PJK/libcbor/pull/507" target="_blank" rel="noopener">Read PR #507 on GitHub →</a>
       </article>
     </div>
 
