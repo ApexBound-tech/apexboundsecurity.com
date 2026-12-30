@@ -48,7 +48,7 @@
     <h1>Published Advisories</h1>
     <p class="lede">Security flaws I found and reported privately, now public with credit. Every entry links to the project's own record, so you can check it yourself.</p>
 
-    <div class="cve-status"><strong>CVE status.</strong> A CVE ID has been requested for each FreeTDS advisory. None has been assigned yet. The libgphoto2 and squashfuse advisories have no CVE ID.</div>
+    <div class="cve-status"><strong>CVE status.</strong> A CVE ID has been requested for each FreeTDS advisory and for one libgphoto2 advisory. None has been assigned yet. The other libgphoto2 advisories and the squashfuse advisory have no CVE ID.</div>
 
     <div class="cve-sec-head"><span class="sec-num">01</span><h2>FreeTDS</h2><span class="sec-note">9 advisories, published 23 and 26 Dec 2026, credited to ApexBound-tech.</span></div>
     <div class="cve-list">
@@ -216,7 +216,7 @@
       </article>
     </div>
 
-    <div class="cve-sec-head"><span class="sec-num">02</span><h2>libgphoto2</h2><span class="sec-note">2 advisories, published 27 Dec 2026, credited to ApexBound-tech.</span></div>
+    <div class="cve-sec-head"><span class="sec-num">02</span><h2>libgphoto2</h2><span class="sec-note">4 advisories, published 27 and 30 Dec 2026, credited to ApexBound-tech.</span></div>
     <div class="cve-list">
       <article class="cve-card">
         <div class="cve-top"><span class="idx">01</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
@@ -253,6 +253,42 @@
           <div><h3>Fix direction</h3><p>Stop at the size of the array.</p></div>
         </div>
         <div class="cve-slot" data-cve-slot="GHSA-gx7q-p39j-h6r2"><span class="slot-label">CVE ID</span><span class="slot-value">No CVE ID assigned</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">03</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>libgphoto2</h2>
+        <p class="find">Heap overflow in the sonix camera driver</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/gphoto/libgphoto2/security/advisories/GHSA-ffj6-6w3q-fp83" target="_blank" rel="noopener">GHSA-ffj6-6w3q-fp83</a></dd></div>
+          <div><dt>Published</dt><dd>30 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>The driver kept one byte per photo in an array of 512 bytes, but never checked the number of photos the camera reported.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>A camera that reports too many photos makes the driver write past the end of the array, and the program crashes as soon as the photos are listed.</p></div>
+          <div><h3>Fix direction</h3><p>Reject a photo count larger than the array.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-ffj6-6w3q-fp83"><span class="slot-label">CVE ID</span><span class="slot-value">CVE requested, no CVE ID assigned yet</span></div>
+      </article>
+      <article class="cve-card">
+        <div class="cve-top"><span class="idx">04</span><span class="pill pill-medium">Moderate</span><span class="tag">Published advisory</span><span class="tag">Memory safety</span></div>
+        <h2>libgphoto2</h2>
+        <p class="find">Heap overflow from a scanner serial number</p>
+        <dl class="cve-meta">
+          <div><dt>Advisory</dt><dd><a href="https://github.com/gphoto/libgphoto2/security/advisories/GHSA-p4f5-vp5r-6j2x" target="_blank" rel="noopener">GHSA-p4f5-vp5r-6j2x</a></dd></div>
+          <div><dt>Published</dt><dd>30 Dec 2026</dd></div>
+          <div><dt>Credit</dt><dd>ApexBound-tech</dd></div>
+          <div><dt>Category</dt><dd>Published advisory</dd></div>
+        </dl>
+        <div class="cve-brief">
+          <div><h3>What I found</h3><p>The docupen driver copied the serial number sent by the scanner into a file name without limiting its length.</p></div>
+          <div><h3>How I approached it</h3><p>Built and tested the latest release and the development branch, traced the problem to its cause in the source, and reported it privately through GitHub security advisories.</p></div>
+          <div><h3>Why it matters</h3><p>A scanner that sends no end marker after its serial number makes the driver write past the end of the buffer, and the program aborts when the first scan is downloaded.</p></div>
+          <div><h3>Fix direction</h3><p>Limit the copied text to the size of the serial number field.</p></div>
+        </div>
+        <div class="cve-slot" data-cve-slot="GHSA-p4f5-vp5r-6j2x"><span class="slot-label">CVE ID</span><span class="slot-value">No CVE ID assigned</span></div>
       </article>
     </div>
 
